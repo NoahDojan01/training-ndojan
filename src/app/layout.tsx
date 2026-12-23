@@ -16,9 +16,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <ClerkProvider>
-      <html lang="de">
-        <body>
+    <html lang="de">
+      <body>
+        <ClerkProvider>
           {/* Liquid Glass Background Mesh */}
           <div className="bg-mesh">
             <div className="bg-orb bg-orb-1" />
@@ -26,8 +26,8 @@ export default function RootLayout({
             <div className="bg-orb bg-orb-3" />
           </div>
           {children}
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider>
+      </body>
+    </html>
   );
 }
