@@ -14,7 +14,7 @@ export const users = pgTable("users", {
 
 export const userProfiles = pgTable("user_profiles", {
   id: serial("id").primaryKey(),
-  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  userId: text("user_id").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
   fitnessLevel: text("fitness_level").notNull(), // beginner | intermediate | advanced
   primaryGoal: text("primary_goal").notNull(), // muscle_gain | fat_loss | endurance | strength | general_fitness
   secondaryGoals: text("secondary_goals").array(),
