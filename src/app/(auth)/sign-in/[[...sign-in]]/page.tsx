@@ -1,7 +1,16 @@
+import { Suspense } from "react";
 import { SignIn } from "@clerk/nextjs";
 import { DumbbellLogoFull } from "@/components/ui/logo";
 
 export default function SignInPage() {
+  return (
+    <Suspense>
+      <SignInContent />
+    </Suspense>
+  );
+}
+
+function SignInContent() {
   return (
     <div
       style={{

@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -19,7 +20,20 @@ type Profile = {
   planDurationWeeks: number;
 } | null;
 
-export default function SettingsClient({
+export default function SettingsClient(props: {
+  spotifyConnected: boolean;
+  profile: Profile;
+  userEmail: string;
+  userName: string;
+}) {
+  return (
+    <Suspense>
+      <SettingsContent {...props} />
+    </Suspense>
+  );
+}
+
+function SettingsContent({
   spotifyConnected,
   profile,
   userEmail,

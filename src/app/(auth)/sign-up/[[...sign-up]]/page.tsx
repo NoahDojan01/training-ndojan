@@ -1,7 +1,16 @@
+import { Suspense } from "react";
 import { SignUp } from "@clerk/nextjs";
 import { DumbbellLogoFull } from "@/components/ui/logo";
 
 export default function SignUpPage() {
+  return (
+    <Suspense>
+      <SignUpContent />
+    </Suspense>
+  );
+}
+
+function SignUpContent() {
   return (
     <div
       style={{

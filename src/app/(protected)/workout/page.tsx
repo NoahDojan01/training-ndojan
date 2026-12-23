@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { useEffect, useState, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight, Check, Play, Pause, Square } from "lucide-react";
@@ -19,6 +20,14 @@ type WorkoutExerciseState = {
 };
 
 export default function WorkoutPage() {
+  return (
+    <Suspense>
+      <WorkoutContent />
+    </Suspense>
+  );
+}
+
+function WorkoutContent() {
   const params = useSearchParams();
   const router = useRouter();
   const planId = params.get("planId");
