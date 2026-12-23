@@ -1,7 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { generateText } from "ai";
-import { google } from "@ai-sdk/google";
 import { getDb } from "@/lib/db";
 import { userProfiles, fitnessPlans } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
@@ -21,6 +20,8 @@ const LEVEL_LABELS: Record<string, string> = {
   advanced: "Erfahrener Sportler",
 };
 
+export const maxDuration = 300;
+
 export async function POST() {
   const { userId } = await auth();
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -37,12 +38,12 @@ export async function POST() {
   const prompt = buildPrompt(profile);
 
   const { text } = await generateText({
-    model: google("gemini-2.5-flash"),
+    model: "recursive/flint-v1.1",
     system: `Du bist ein erfahrener Fitness-Coach und Trainingsplaner. Du erstellst professionelle, wissenschaftlich fundierte Trainingspläne mit echter progressiver Überlastung.
 
 WICHTIG: Antworte NUR mit gültigem JSON — kein Markdown, keine Erklärungen drumherum.`,
     prompt,
-    maxOutputTokens: 8000,
+    maxOutputTokens: 60000,
   });
 
   let planData: PlanData;
