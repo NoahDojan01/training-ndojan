@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { SignIn } from "@clerk/nextjs";
 import { DumbbellLogoFull } from "@/components/ui/logo";
 
+export const dynamic = "force-dynamic";
+
 export default function SignInPage() {
   return (
     <Suspense>
