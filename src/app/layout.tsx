@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Suspense } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,15 +19,17 @@ export default function RootLayout({
   return (
     <html lang="de">
       <body>
-        <ClerkProvider>
-          {/* Liquid Glass Background Mesh */}
-          <div className="bg-mesh">
-            <div className="bg-orb bg-orb-1" />
-            <div className="bg-orb bg-orb-2" />
-            <div className="bg-orb bg-orb-3" />
-          </div>
-          {children}
-        </ClerkProvider>
+        <Suspense fallback={null}>
+          <ClerkProvider>
+            {/* Liquid Glass Background Mesh */}
+            <div className="bg-mesh">
+              <div className="bg-orb bg-orb-1" />
+              <div className="bg-orb bg-orb-2" />
+              <div className="bg-orb bg-orb-3" />
+            </div>
+            {children}
+          </ClerkProvider>
+        </Suspense>
       </body>
     </html>
   );
