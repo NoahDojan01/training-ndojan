@@ -1,7 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { generateText } from "ai";
-import { anthropic } from "@ai-sdk/anthropic";
+import { google } from "@ai-sdk/google";
 import { getDb } from "@/lib/db";
 import { userProfiles, fitnessPlans } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
@@ -37,7 +37,7 @@ export async function POST() {
   const prompt = buildPrompt(profile);
 
   const { text } = await generateText({
-    model: anthropic("claude-sonnet-4-5"),
+    model: google("gemini-2.5-flash"),
     system: `Du bist ein erfahrener Fitness-Coach und Trainingsplaner. Du erstellst professionelle, wissenschaftlich fundierte Trainingspläne mit echter progressiver Überlastung.
 
 WICHTIG: Antworte NUR mit gültigem JSON — kein Markdown, keine Erklärungen drumherum.`,
