@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DumbbellLogo, DumbbellLogoFull } from "@/components/ui/logo";
-import { SignedIn, SignedOut } from "@clerk/nextjs";
+import { NavButtons, HeroButton } from "@/components/ui/nav-buttons";
 
 export default function LandingPage() {
   return (
@@ -24,21 +24,7 @@ export default function LandingPage() {
         }}
       >
         <DumbbellLogoFull size={36} />
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <SignedIn>
-            <Link href="/dashboard" className="btn-primary" style={{ textDecoration: "none", fontSize: 14, padding: "10px 20px" }}>
-              Zum Dashboard
-            </Link>
-          </SignedIn>
-          <SignedOut>
-            <Link href="/sign-in" className="btn-glass" style={{ textDecoration: "none", fontSize: 14, padding: "10px 20px" }}>
-              Einloggen
-            </Link>
-            <Link href="/sign-up" className="btn-primary" style={{ textDecoration: "none", fontSize: 14, padding: "10px 20px" }}>
-              Kostenlos starten
-            </Link>
-          </SignedOut>
-        </div>
+        <NavButtons />
       </header>
 
       {/* Hero */}
@@ -53,12 +39,10 @@ export default function LandingPage() {
           padding: "120px 24px 80px",
         }}
       >
-        {/* Badge */}
         <div className="badge badge-blue animate-fade-in-up" style={{ marginBottom: 24 }}>
           <span>✦</span> KI-gestützter Trainingsplan
         </div>
 
-        {/* Headline */}
         <h1
           className="text-display animate-fade-in-up"
           style={{
@@ -85,43 +69,16 @@ export default function LandingPage() {
           </span>
         </h1>
 
-        {/* Subline */}
         <p
           className="text-subheading animate-fade-in-up"
-          style={{
-            animationDelay: "0.2s",
-            maxWidth: 560,
-            marginBottom: 40,
-            lineHeight: 1.6,
-          }}
+          style={{ animationDelay: "0.2s", maxWidth: 560, marginBottom: 40, lineHeight: 1.6 }}
         >
           ForgeFit erstellt dir einen progressiven Trainingsplan — angepasst an
           deine Geräte, dein Ziel und deine Zeit. Jede Woche besser.
         </p>
 
-        {/* CTA */}
-        <div
-          className="animate-fade-in-up"
-          style={{ animationDelay: "0.3s", display: "flex", gap: 12 }}
-        >
-          <SignedOut>
-            <Link
-              href="/sign-up"
-              className="btn-primary"
-              style={{ textDecoration: "none", fontSize: 16, padding: "14px 28px" }}
-            >
-              Trainingsplan erstellen →
-            </Link>
-          </SignedOut>
-          <SignedIn>
-            <Link
-              href="/dashboard"
-              className="btn-primary"
-              style={{ textDecoration: "none", fontSize: 16, padding: "14px 28px" }}
-            >
-              Zum Dashboard →
-            </Link>
-          </SignedIn>
+        <div className="animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
+          <HeroButton />
         </div>
 
         {/* Feature cards */}
@@ -163,15 +120,10 @@ export default function LandingPage() {
             >
               <div
                 style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: "50%",
+                  width: 40, height: 40, borderRadius: "50%",
                   background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: 700,
-                  flexShrink: 0,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontWeight: 700, flexShrink: 0,
                 }}
               >
                 {i + 1}
@@ -203,39 +155,14 @@ export default function LandingPage() {
 }
 
 const FEATURES = [
-  {
-    icon: "🧠",
-    title: "KI-Planerstellung",
-    description: "Claude AI erstellt einen progressiven Plan mit echter Periodisierung — keine Wiederholungen jede Woche.",
-  },
-  {
-    icon: "📈",
-    title: "Progressive Überlastung",
-    description: "Volumen, Intensität und Übungen werden wöchentlich angepasst, damit du konstant Fortschritte machst.",
-  },
-  {
-    icon: "🎵",
-    title: "Spotify Integration",
-    description: "Verknüpfe Spotify und starte deine Trainings-Playlist automatisch wenn du eine Einheit beginnst.",
-  },
-  {
-    icon: "📊",
-    title: "Fortschritts-Tracking",
-    description: "Verfolge Gewichte, Wiederholungen und deine Entwicklung über Zeit mit detaillierten Analysen.",
-  },
+  { icon: "🧠", title: "KI-Planerstellung", description: "Claude AI erstellt einen progressiven Plan mit echter Periodisierung — keine Wiederholungen jede Woche." },
+  { icon: "📈", title: "Progressive Überlastung", description: "Volumen, Intensität und Übungen werden wöchentlich angepasst, damit du konstant Fortschritte machst." },
+  { icon: "🎵", title: "Spotify Integration", description: "Verknüpfe Spotify und starte deine Trainings-Playlist automatisch wenn du eine Einheit beginnst." },
+  { icon: "📊", title: "Fortschritts-Tracking", description: "Verfolge Gewichte, Wiederholungen und deine Entwicklung über Zeit mit detaillierten Analysen." },
 ];
 
 const STEPS = [
-  {
-    title: "Profil erstellen",
-    description: "Registriere dich und beantworte ein paar Fragen: Welche Geräte hast du? Was ist dein Ziel? Wie oft willst du trainieren?",
-  },
-  {
-    title: "KI generiert deinen Plan",
-    description: "Claude AI erstellt einen vollständigen Mehrwochen-Plan mit progressiver Überlastung, Deload-Wochen und optimaler Trainingsverteilung.",
-  },
-  {
-    title: "Trainiere und tracke",
-    description: "Starte deine Einheiten, tracke Gewichte und Wiederholungen, verbinde Spotify — und sieh wie du dich Woche für Woche verbesserst.",
-  },
+  { title: "Profil erstellen", description: "Registriere dich und beantworte ein paar Fragen: Welche Geräte hast du? Was ist dein Ziel? Wie oft willst du trainieren?" },
+  { title: "KI generiert deinen Plan", description: "Claude AI erstellt einen vollständigen Mehrwochen-Plan mit progressiver Überlastung, Deload-Wochen und optimaler Trainingsverteilung." },
+  { title: "Trainiere und tracke", description: "Starte deine Einheiten, tracke Gewichte und Wiederholungen, verbinde Spotify — und sieh wie du dich Woche für Woche verbesserst." },
 ];
